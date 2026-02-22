@@ -1,0 +1,36 @@
+'use client';
+
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import GlassPanel from '@/components/scene/GlassPanel';
+import { education } from '@/data/placeholder';
+import { TIME_SCALE } from '@/lib/cinematic';
+
+type Props = { position: [number, number, number] };
+
+export default function EducationSection({ position }: Props) {
+  const group = useRef<THREE.Group>(null);
+  useFrame((state) => {
+    if (group.current)
+      group.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 0.1 * TIME_SCALE) * 0.04;
+  });
+
+  return (
+    <group ref={group} position={position}>
+      <GlassPanel position={[0, 0, 0]} width={340} height={200}>
+        <h2 className="text-lg font-medium text-[#d4af37]/90 border-b border-[#10b981]/30 pb-2 mb-3">
+          Education
+        </h2>
+        <ul className="space-y-2 text-sm text-gray-300/90">
+          {education.map((item, i) => (
+            <li key={i}>
+              <span className="font-medium text-white/90">{item.title}</span>
+              <br />
+              <span className="text-[#10b981]/80">{item.org}</span> · {item.year}
+            </li>
+          ))}
+        </ul>
+      </GlassPanel>
+    </group>
+  );
+}

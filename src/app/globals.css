@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --emerald-glow: #10b981;
+  --emerald-dim: #064e3b;
+  --gold-accent: #d4af37;
+  --bg-dark: #030712;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-dark);
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+/* Canvas must not block pointer for scroll */
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* Glass panel base + edge glow pulse + reflection variation */
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(4, 47, 46, 0.42) 0%,
+    rgba(2, 44, 34, 0.22) 45%,
+    rgba(6, 78, 59, 0.28) 100%
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow:
+    0 0 20px rgba(16, 185, 129, 0.12),
+    inset 0 0 24px rgba(16, 185, 129, 0.06),
+    inset 1px 1px 0 rgba(212, 175, 55, 0.08);
+  animation: panel-glow-pulse 3.45s ease-in-out infinite, panel-reflection 4.6s ease-in-out infinite;
+}
+
+.glass-panel:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow:
+    0 0 32px rgba(16, 185, 129, 0.18),
+    inset 0 0 28px rgba(16, 185, 129, 0.09),
+    inset 1px 1px 0 rgba(212, 175, 55, 0.12);
+  animation: none;
+}
+
+@keyframes panel-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(16, 185, 129, 0.12),
+      inset 0 0 24px rgba(16, 185, 129, 0.06),
+      inset 1px 1px 0 rgba(212, 175, 55, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(16, 185, 129, 0.18),
+      inset 0 0 28px rgba(16, 185, 129, 0.08),
+      inset 1px 1px 0 rgba(212, 175, 55, 0.1);
+  }
+}
+
+@keyframes panel-reflection {
+  0%,
+  100% {
+    background: linear-gradient(
+      138deg,
+      rgba(4, 47, 46, 0.42) 0%,
+      rgba(2, 44, 34, 0.22) 45%,
+      rgba(6, 78, 59, 0.28) 100%
+    );
+  }
+  50% {
+    background: linear-gradient(
+      132deg,
+      rgba(4, 47, 46, 0.45) 0%,
+      rgba(2, 44, 34, 0.24) 45%,
+      rgba(6, 78, 59, 0.3) 100%
+    );
+  }
+}
+
+/* Arc reactor ring animation */
+@keyframes arc-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 8px var(--emerald-glow));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px var(--emerald-glow))
+      drop-shadow(0 0 24px var(--gold-accent));
+  }
+}
+
+.arc-ring {
+  animation: arc-glow 2.3s ease-in-out infinite;
+}
+
+@keyframes pulse-core {
+  0%, 100% { opacity: 0.85; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.15); }
+}
+
+.loading-core {
+  animation: pulse-core 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 1.2s ease-out forwards;
+}
